@@ -886,11 +886,14 @@ $('seal').onclick = () => {
   mb.style.display = 'block';
  }
  runBurst(() => {});
+ ov.addEventListener('ended', finishOpen);
+ ov.addEventListener('timeupdate', () => {
+  if (ov.duration > 0 && ov.currentTime >= ov.duration - 0.1) finishOpen();
+ });
+ ov.addEventListener('error', finishOpen);
  ov.play().then(() => {
   ov.style.opacity = 1;
   setTimeout(() => { if (!finished) sk.classList.add('show'); }, 1500);
-  ov.onended = finishOpen;
-  setTimeout(finishOpen, 10500);
  }).catch(finishOpen);
 };
 
