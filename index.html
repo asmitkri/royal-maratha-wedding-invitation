@@ -154,7 +154,7 @@ h2,.names{
 .hero{
  position:relative;height:100svh;min-height:620px;max-height:920px;
  display:flex;flex-direction:column;justify-content:flex-end;align-items:center;
- padding:0 24px 10%;overflow:hidden;
+ padding:0 24px calc(126px + env(safe-area-inset-bottom,0px));overflow:hidden;
 }
 .hero-bg{
  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;
@@ -511,16 +511,18 @@ section{padding:60px 26px;position:relative;overflow:hidden}
 footer{padding:26px 26px calc(156px + env(safe-area-inset-bottom,0px))}
 
 #music{
- position:fixed;right:14px;bottom:calc(72px + env(safe-area-inset-bottom,0px));
- z-index:15;width:46px;height:46px;border-radius:50%;
- border:1px solid var(--gold);background:#1b0207e6;color:var(--gold);
- font-size:17px;display:none;cursor:pointer;box-shadow:0 6px 20px #000a;
+ position:fixed;right:10px;bottom:calc(62px + env(safe-area-inset-bottom,0px));
+ z-index:15;width:40px;height:40px;border-radius:50%;
+ border:1px solid #e7ba5fb3;background:#1b0207cc;color:var(--gold);
+ font-size:15px;display:none;cursor:pointer;box-shadow:0 6px 20px #000a;
+ backdrop-filter:blur(4px);
 }
 #wishToggle{
- position:fixed;left:14px;bottom:calc(72px + env(safe-area-inset-bottom,0px));
- z-index:15;width:46px;height:46px;border-radius:50%;
- border:1px solid #e7ba5f99;background:#1b0207e6;color:var(--gold);
- font-size:18px;display:none;cursor:pointer;box-shadow:0 6px 20px #000a;
+ position:fixed;left:10px;bottom:calc(62px + env(safe-area-inset-bottom,0px));
+ z-index:15;width:40px;height:40px;border-radius:50%;
+ border:1px solid #e7ba5f99;background:#1b0207cc;color:var(--gold);
+ font-size:16px;display:none;cursor:pointer;box-shadow:0 6px 20px #000a;
+ backdrop-filter:blur(4px);
  transition:opacity .25s ease,transform .25s ease;
 }
 #wishToggle.off{opacity:.55}
@@ -623,7 +625,7 @@ footer{padding:26px 26px calc(156px + env(safe-area-inset-bottom,0px))}
 .w-pill.fresh{border-color:var(--gold-hi);box-shadow:0 0 18px rgba(231,186,95,.55)}
 
 #wishToast{
- position:fixed;left:50%;bottom:calc(74px + env(safe-area-inset-bottom,0px));
+ position:fixed;left:50%;bottom:calc(112px + env(safe-area-inset-bottom,0px));
  transform:translate(-50%,20px);z-index:16;
  max-width:min(90vw,420px);padding:10px 18px;border-radius:16px;
  border:1px solid var(--gold-hi);
@@ -658,7 +660,7 @@ footer{padding:26px 26px calc(156px + env(safe-area-inset-bottom,0px))}
 <div id="env">
  <div class="frame">
   <img class="env-img" src="assets/envelope.jpg" alt="शाही मराठा विवाह निमंत्रण पत्रिका">
-  <video id="ov" muted playsinline preload="auto" src="assets/open.mp4"></video>
+  <video id="ov" muted playsinline webkit-playsinline preload="auto" poster="assets/envelope.jpg" src="assets/open.mp4"></video>
   <canvas id="burst"></canvas>
   <p class="env-crest"><span>॥ श्री गणेशाय नमः ॥</span></p>
   <button class="initials" id="seal" aria-label="निमंत्रण उघडा"></button>
@@ -1058,17 +1060,26 @@ function tick() {
 tick();
 setInterval(tick, 1000);
 
-// Scroll reveal
+// Scroll reveal (with fast-scroll & short-screen safety fallback)
+function revealEl(el) {
+ el.classList.add('in');
+ io.unobserve(el);
+}
 const io = new IntersectionObserver(es => es.forEach(e => {
- if (e.isIntersecting) {
-  e.target.classList.add('in');
-  io.unobserve(e.target);
- }
-}), { threshold: .18 });
+ if (e.isIntersecting) revealEl(e.target);
+}), { threshold: .05, rootMargin: '0px 0px 40px 0px' });
 document.querySelectorAll('.rv').forEach((e, i) => {
- if (e.closest('.hero')) e.style.transitionDelay = (i * .18) + 's';
+ if (e.closest('.hero')) e.style.transitionDelay = (i * .16) + 's';
  io.observe(e);
 });
+function revealInView() {
+ const vh = window.innerHeight || document.documentElement.clientHeight;
+ document.querySelectorAll('.rv:not(.in)').forEach(el => {
+  const r = el.getBoundingClientRect();
+  if (r.top < vh + 60 && r.bottom > -40) revealEl(el);
+ });
+}
+addEventListener('scroll', revealInView, { passive: true });
 
 // Google Calendar link
 const z = n => String(n).padStart(2, '0'),
@@ -1218,18 +1229,21 @@ function runBurst(done) {
  })();
 }
 
-let opened = false, finished = false;
+let opened = false, finished = false, stallTimer = null, lastVidTime = -1;
 function finishOpen() {
  if (finished) return;
  finished = true;
+ clearInterval(stallTimer);
  const env = $('env');
  window.scrollTo(0, 0);
  fx();
  document.body.classList.remove('locked');
  $('wishesFloat').classList.add('show');
  $('wishToggle').style.display = 'block';
+ revealInView();
+ document.querySelectorAll('.hero .rv').forEach(el => el.classList.add('in'));
  env.classList.add('fade');
- setTimeout(() => env.remove(), 1400);
+ setTimeout(() => { if (env.parentNode) env.remove(); }, 1400);
 }
 
 $('skipBtn').onclick = finishOpen;
@@ -1246,14 +1260,27 @@ $('seal').onclick = () => {
   mb.style.display = 'block';
  }
  runBurst(() => {});
+ // Show skip button reliably even if network is slow
+ setTimeout(() => { if (!finished) sk.classList.add('show'); }, 1500);
  ov.addEventListener('ended', finishOpen);
  ov.addEventListener('timeupdate', () => {
   if (ov.duration > 0 && ov.currentTime >= ov.duration - 0.1) finishOpen();
  });
  ov.addEventListener('error', finishOpen);
+ // Watchdog: only closes if video stalls/freezes for >4.5s, never cuts off normal playback
+ let stalledTicks = 0;
+ stallTimer = setInterval(() => {
+  if (finished) { clearInterval(stallTimer); return; }
+  if (ov.currentTime > lastVidTime + 0.02) {
+   lastVidTime = ov.currentTime;
+   stalledTicks = 0;
+  } else {
+   stalledTicks++;
+   if (stalledTicks >= 5) finishOpen();
+  }
+ }, 1000);
  ov.play().then(() => {
   ov.style.opacity = 1;
-  setTimeout(() => { if (!finished) sk.classList.add('show'); }, 1500);
  }).catch(finishOpen);
 };
 
@@ -1299,7 +1326,11 @@ function allWishes() {
   const k = rw.name + '|' + rw.text;
   if (!seen.has(k)) { seen.add(k); combined.push(rw); }
  }
- return combined.length ? combined : DEFAULT_WISHES;
+ for (const dw of DEFAULT_WISHES) {
+  const k = dw.name + '|' + dw.text;
+  if (!seen.has(k)) { seen.add(k); combined.push(dw); }
+ }
+ return combined;
 }
 
 function makePill(w, isFresh) {
@@ -1591,14 +1622,18 @@ renderWishes(false);
 
  function checkProgress() {
   if (revealed || sW === 0 || sH === 0) return;
-  const data = ctx.getImageData(0, 0, sW, sH).data;
-  let cleared = 0, total = 0;
-  // Sample every 8th pixel for smooth performance on mobile
-  for (let i = 3; i < data.length; i += 32) {
-   total++;
-   if (data[i] < 120) cleared++;
+  let pct = 0;
+  try {
+   const data = ctx.getImageData(0, 0, sW, sH).data;
+   let cleared = 0, total = 0;
+   for (let i = 3; i < data.length; i += 32) {
+    total++;
+    if (data[i] < 120) cleared++;
+   }
+   pct = total ? Math.min(100, Math.round((cleared / total) * 100)) : 0;
+  } catch (e) {
+   pct = Math.min(100, scratchSteps * 5);
   }
-  const pct = Math.min(100, Math.round((cleared / total) * 100));
   fillBar.style.width = Math.min(100, Math.round(pct * 2.2)) + '%';
   pctTxt.textContent = toMarathiDigits(pct) + '% उघडले';
   if (pct >= 42) completeReveal();
