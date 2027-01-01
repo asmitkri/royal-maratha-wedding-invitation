@@ -398,14 +398,134 @@ section{padding:60px 26px;position:relative;overflow:hidden}
 /* ===== VENUE & FOOTER ===== */
 .venue .photo-wrap{margin-bottom:28px}
 .vn{font-family:'Rozha One','Noto Serif Devanagari',serif;font-size:32px;color:var(--ivory);line-height:1.25;margin-bottom:8px}
-footer{padding:26px 26px calc(110px + env(safe-area-inset-bottom,0px))}
+footer{padding:26px 26px calc(156px + env(safe-area-inset-bottom,0px))}
 
 #music{
- position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));
- z-index:15;width:48px;height:48px;border-radius:50%;
+ position:fixed;right:14px;bottom:calc(72px + env(safe-area-inset-bottom,0px));
+ z-index:15;width:46px;height:46px;border-radius:50%;
  border:1px solid var(--gold);background:#1b0207e6;color:var(--gold);
- font-size:18px;display:none;cursor:pointer;box-shadow:0 6px 20px #000a;
+ font-size:17px;display:none;cursor:pointer;box-shadow:0 6px 20px #000a;
 }
+#wishToggle{
+ position:fixed;left:14px;bottom:calc(72px + env(safe-area-inset-bottom,0px));
+ z-index:15;width:46px;height:46px;border-radius:50%;
+ border:1px solid #e7ba5f99;background:#1b0207e6;color:var(--gold);
+ font-size:18px;display:none;cursor:pointer;box-shadow:0 6px 20px #000a;
+ transition:opacity .25s ease,transform .25s ease;
+}
+#wishToggle.off{opacity:.55}
+
+/* ===== WISHES & BLESSINGS FORM ===== */
+.wish-box{
+ margin:22px auto 0;max-width:400px;padding:26px 20px 22px;
+ border:1px solid var(--gold);border-radius:18px;
+ background:linear-gradient(180deg,#33060fb8,#190206d9);
+ box-shadow:inset 0 0 34px rgba(231,186,95,.12),0 18px 40px #0009;
+ text-align:center;
+}
+.wish-box h3{font:400 30px/1.25 'Rozha One','Noto Serif Devanagari',serif;color:var(--gold);margin-bottom:4px}
+.wish-box .sub{font-size:15px;line-height:1.5;color:var(--ivory);opacity:.88;margin-bottom:14px}
+.wish-chips{
+ display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin-bottom:14px;
+}
+.w-chip{
+ padding:6px 12px;border-radius:20px;border:1px solid #e7ba5f66;
+ background:#1b020799;color:var(--gold-hi);
+ font:500 13px/1.3 'Noto Serif Devanagari',serif;
+ cursor:pointer;transition:background .2s ease,border-color .2s ease,transform .2s ease;
+}
+.w-chip:hover,.w-chip:active{background:#5e0c1ccc;border-color:var(--gold);transform:translateY(-1px)}
+.wish-form{display:flex;flex-direction:column;gap:11px;text-align:left}
+.wish-form label{font:600 13px/1.2 'Noto Serif Devanagari',serif;color:var(--gold);padding-left:4px;margin-bottom:-6px}
+.wish-form input,.wish-form textarea{
+ width:100%;padding:11px 14px;border-radius:12px;
+ border:1px solid #e7ba5f77;background:#140105cc;
+ color:var(--ivory);font:400 16px/1.45 'Tiro Devanagari Marathi','Noto Serif Devanagari',serif;
+ outline:none;transition:border-color .25s ease,box-shadow .25s ease;
+}
+.wish-form input::placeholder,.wish-form textarea::placeholder{color:#fcf3e388}
+.wish-form input:focus,.wish-form textarea:focus{border-color:var(--gold-hi);box-shadow:0 0 0 2px rgba(231,186,95,.22)}
+.wish-form textarea{resize:vertical;min-height:82px;max-height:160px}
+.wish-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:4px}
+.wish-actions .btn{margin:4px 0 0}
+.wish-status{
+ min-height:22px;margin-top:10px;font-size:15px;line-height:1.45;
+ color:var(--gold-hi);opacity:0;transition:opacity .4s ease;
+}
+.wish-status.show{opacity:1}
+.wish-list-wrap{
+ margin-top:18px;padding-top:14px;border-top:1px solid #e7ba5f3d;text-align:left;
+}
+.wish-list-head{
+ display:flex;justify-content:space-between;align-items:center;
+ font:600 14px/1.3 'Noto Serif Devanagari',serif;color:var(--gold);margin-bottom:10px;
+}
+.wish-list{
+ max-height:210px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;
+ padding-right:4px;
+}
+.wish-list::-webkit-scrollbar{width:5px}
+.wish-list::-webkit-scrollbar-thumb{background:#e7ba5f66;border-radius:4px}
+.wish-item{
+ padding:10px 12px;border-radius:12px;
+ border:1px solid #e7ba5f33;background:#1b020799;
+}
+.wish-item p{font-size:15px;line-height:1.45;color:var(--ivory)}
+.wish-item small{display:block;margin-top:4px;font:600 13px/1.2 'Noto Serif Devanagari',serif;color:var(--gold)}
+
+/* ===== FLOATING WISHES AT BOTTOM OF SCREEN ===== */
+#wishesFloat{
+ position:fixed;left:0;right:0;bottom:0;z-index:13;
+ padding:10px 0 calc(10px + env(safe-area-inset-bottom,0px));
+ background:linear-gradient(to top,rgba(20,2,6,.94) 55%,rgba(20,2,6,.55) 85%,transparent);
+ pointer-events:none;
+ opacity:0;transform:translateY(24px);
+ transition:opacity .7s ease,transform .7s ease;
+}
+#wishesFloat.show{opacity:1;transform:none}
+#wishesFloat.hidden{opacity:0;transform:translateY(100%);pointer-events:none}
+.wish-track-clip{
+ width:100%;overflow:hidden;
+ mask-image:linear-gradient(90deg,transparent 0,#000 5%,#000 95%,transparent 100%);
+ -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 5%,#000 95%,transparent 100%);
+}
+.wish-track{
+ display:flex;align-items:center;gap:14px;width:max-content;
+ will-change:transform;
+ animation:wishFloat 34s linear infinite;
+ pointer-events:auto;
+}
+#wishesFloat:hover .wish-track,#wishesFloat:focus-within .wish-track{animation-play-state:paused}
+@keyframes wishFloat{
+ from{transform:translateX(0)}
+ to{transform:translateX(-50%)}
+}
+.w-pill{
+ display:inline-flex;align-items:center;gap:8px;white-space:nowrap;
+ padding:7px 16px;border-radius:30px;
+ border:1px solid #e7ba5f88;
+ background:linear-gradient(135deg,rgba(75,8,20,.92),rgba(32,4,9,.94));
+ box-shadow:0 4px 16px #000a,inset 0 0 12px rgba(231,186,95,.14);
+ font-size:14px;line-height:1.25;color:var(--ivory);
+}
+.w-pill .w-ico{font-size:14px}
+.w-pill .w-name{color:var(--gold-hi);font:700 13px/1.2 'Noto Serif Devanagari',serif}
+.w-pill.fresh{border-color:var(--gold-hi);box-shadow:0 0 18px rgba(231,186,95,.55)}
+
+#wishToast{
+ position:fixed;left:50%;bottom:calc(74px + env(safe-area-inset-bottom,0px));
+ transform:translate(-50%,20px);z-index:16;
+ max-width:min(90vw,420px);padding:10px 18px;border-radius:16px;
+ border:1px solid var(--gold-hi);
+ background:linear-gradient(135deg,rgba(92,12,28,.96),rgba(27,2,7,.96));
+ box-shadow:0 10px 30px #000c,0 0 22px rgba(231,186,95,.35);
+ color:var(--ivory);font-size:15px;line-height:1.4;text-align:center;
+ opacity:0;pointer-events:none;
+ transition:opacity .45s ease,transform .45s ease;
+}
+#wishToast.show{opacity:1;transform:translate(-50%,0)}
+#wishToast b{display:block;color:var(--gold-hi);font:700 13px/1.3 'Noto Serif Devanagari',serif;margin-top:3px}
+
 #dust{position:fixed;inset:0;width:100%;height:100%;z-index:12;pointer-events:none;display:none}
 #bar{
  position:fixed;top:0;left:0;height:3px;width:0;z-index:14;
@@ -415,9 +535,10 @@ footer{padding:26px 26px calc(110px + env(safe-area-inset-bottom,0px))}
 
 @media(prefers-reduced-motion:reduce){
  .rv{opacity:1;transform:none;transition:none}
- h2,.names,.hero-bg,.cardsec::after,.btn::after,.count b,.initials::after,.scroll,.diya-glow,.mandala-spin{animation:none}
+ h2,.names,.hero-bg,.cardsec::after,.btn::after,.count b,.initials::after,.scroll,.diya-glow,.mandala-spin,.wish-track{animation:none}
  .hero .names.rv{filter:none;letter-spacing:0}
  .photo img,.photo.rv,.dph img{transform:none;transition:none}
+ .wish-track-clip{overflow-x:auto}
 }
 </style>
 </head>
@@ -572,6 +693,35 @@ footer{padding:26px 26px calc(110px + env(safe-area-inset-bottom,0px))}
    <button class="btn" id="akshataBtn" type="button">अक्षता अर्पण करा 🪷</button>
    <p class="akshata-msg" id="akshataMsg">॥ शुभं भवतु ॥ आपल्या मंगल शुभाशीर्वादाबद्दल मनःपूर्वक धन्यवाद!</p>
   </div>
+
+  <div class="wish-box rv" id="wishesSection">
+   <h3>शुभेच्छा व आशीर्वाद पाठवा</h3>
+   <p class="sub">आपले नाव व शुभाशीर्वाद लिहा — आपला संदेश खालील पडद्यावर त्वरित तरंगताना दिसेल!</p>
+   <div class="wish-chips" aria-label="तयार शुभाशीर्वाद निवडा">
+    <button class="w-chip" type="button">शुभं भवतु! सुखी सहजीवनासाठी हार्दिक शुभेच्छा.</button>
+    <button class="w-chip" type="button">नवदाम्पत्यास दीर्घायुष्य व आरोग्य लाभो!</button>
+    <button class="w-chip" type="button">संसार सुखाचा, आनंदाचा व समृद्धीचा जावो!</button>
+    <button class="w-chip" type="button">तुळजाभवानी मातेची कृपा सदैव राहो!</button>
+   </div>
+   <form class="wish-form" id="wishForm" autocomplete="off">
+    <label for="wishName">आपले नाव</label>
+    <input id="wishName" name="name" type="text" maxlength="40" placeholder="उदा. सौ. व श्री. जोशी परिवार" required>
+    <label for="wishText">शुभाशीर्वाद किंवा शुभेच्छा</label>
+    <textarea id="wishText" name="wish" maxlength="160" placeholder="वधू-वरांसाठी आपला शुभेच्छा संदेश लिहा..." required></textarea>
+    <div class="wish-actions">
+     <button class="btn" id="wishSubmit" type="submit">शुभाशीर्वाद पाठवा 🪷</button>
+     <a class="btn line" id="wishWa" target="_blank" rel="noopener" style="display:none">WhatsApp वरही पाठवा</a>
+    </div>
+   </form>
+   <p class="wish-status" id="wishStatus" role="status" aria-live="polite"></p>
+   <div class="wish-list-wrap">
+    <div class="wish-list-head">
+     <span>आलेले शुभाशीर्वाद</span>
+     <span id="wishCount"></span>
+    </div>
+    <div class="wish-list" id="wishList"></div>
+   </div>
+  </div>
  </section>
 
  <!-- COUNTDOWN -->
@@ -623,6 +773,13 @@ footer{padding:26px 26px calc(110px + env(safe-area-inset-bottom,0px))}
 </main>
 
 <button id="music" aria-label="संगीत थांबवा">❚❚</button>
+<button id="wishToggle" type="button" aria-label="शुभेच्छा पट्टी लपवा" title="शुभेच्छा पट्टी दाखवा/लपवा">🪷</button>
+<div id="wishToast" role="status" aria-live="polite"></div>
+<div id="wishesFloat" aria-label="आलेले शुभाशीर्वाद">
+ <div class="wish-track-clip">
+  <div class="wish-track" id="wishTrack"></div>
+ </div>
+</div>
 <audio id="bgm" loop preload="auto" src="assets/music.mp3"></audio>
 
 <script>
@@ -926,6 +1083,8 @@ function finishOpen() {
  window.scrollTo(0, 0);
  fx();
  document.body.classList.remove('locked');
+ $('wishesFloat').classList.add('show');
+ $('wishToggle').style.display = 'block';
  env.classList.add('fade');
  setTimeout(() => env.remove(), 1400);
 }
@@ -963,6 +1122,177 @@ $('music').onclick = e => {
   a.pause(); b.textContent = '♪'; b.ariaLabel = 'संगीत सुरू करा';
  }
 };
+
+// ===== WISHES & FLOATING BLESSINGS =====
+// सर्व पाहुण्यांना एकमेकांच्या शुभेच्छा लाइव्ह दिसण्यासाठी खाली Firebase/JSON REST URL देऊ शकता.
+const WISHES_KEY = 'aniket_sejal_wishes_v1';
+const WISHES_ENDPOINT = ''; // उदा. "https://YOUR-PROJECT.firebaseio.com/wishes.json"
+const DEFAULT_WISHES = [
+ { name: 'स्नेहीजन', text: '॥ शुभं भवतु ॥ सुखी व समृद्ध सहजीवनासाठी मनःपूर्वक शुभेच्छा!' },
+ { name: 'आप्तेष्ट परिवार', text: 'नवदाम्पत्यास उत्तम आरोग्य, दीर्घायुष्य व अखंड आनंद लाभो!' },
+ { name: 'मित्रपरिवार', text: 'चि. अनिकेत व चि. सौ. कां. सेजल यांचा संसार फुलांसारखा सुगंधी होवो!' }
+];
+
+function loadWishes() {
+ try {
+  const saved = JSON.parse(localStorage.getItem(WISHES_KEY) || '[]');
+  if (Array.isArray(saved) && saved.length) return saved;
+ } catch (e) {}
+ return [];
+}
+
+function saveWishes(list) {
+ try { localStorage.setItem(WISHES_KEY, JSON.stringify(list.slice(0, 60))); } catch (e) {}
+}
+
+let userWishes = loadWishes();
+let remoteWishes = [];
+let toastTimer = null;
+
+function allWishes() {
+ const combined = [...userWishes];
+ const seen = new Set(combined.map(w => w.name + '|' + w.text));
+ for (const rw of remoteWishes) {
+  const k = rw.name + '|' + rw.text;
+  if (!seen.has(k)) { seen.add(k); combined.push(rw); }
+ }
+ return combined.length ? combined : DEFAULT_WISHES;
+}
+
+function makePill(w, isFresh) {
+ const p = document.createElement('div');
+ p.className = 'w-pill' + (isFresh ? ' fresh' : '');
+ const ico = document.createElement('span');
+ ico.className = 'w-ico';
+ ico.textContent = '🪷';
+ const txt = document.createElement('span');
+ txt.textContent = w.text;
+ const sep = document.createElement('span');
+ sep.className = 'w-name';
+ sep.textContent = '— ' + w.name;
+ p.append(ico, txt, sep);
+ return p;
+}
+
+function renderWishes(highlightFirst) {
+ const items = allWishes();
+ // Bottom floating marquee (duplicate items for seamless infinite loop)
+ const track = $('wishTrack');
+ track.textContent = '';
+ const minCount = Math.max(items.length, 4);
+ const loopList = [];
+ while (loopList.length < minCount) loopList.push(...items);
+ const totalLen = loopList.reduce((acc, w) => acc + w.text.length + w.name.length, 0);
+ if (highlightFirst) {
+  track.style.animation = 'none';
+  void track.offsetWidth;
+  track.style.animation = '';
+ }
+ track.style.animationDuration = Math.max(22, Math.min(70, totalLen * 0.16)) + 's';
+ loopList.forEach((w, i) => track.append(makePill(w, highlightFirst && i === 0)));
+ loopList.forEach((w, i) => track.append(makePill(w, false)));
+
+ // In-card scrollable blessings list
+ const list = $('wishList');
+ list.textContent = '';
+ items.forEach(w => {
+  const card = document.createElement('div');
+  card.className = 'wish-item';
+  const p = document.createElement('p');
+  p.textContent = w.text;
+  const sm = document.createElement('small');
+  sm.textContent = '— ' + w.name;
+  card.append(p, sm);
+  list.append(card);
+ });
+ $('wishCount').textContent = toMarathiDigits(items.length) + ' शुभाशीर्वाद';
+}
+
+function showWishToast(w) {
+ const toast = $('wishToast');
+ toast.textContent = '';
+ const msg = document.createElement('span');
+ msg.textContent = '🪷 ' + w.text;
+ const who = document.createElement('b');
+ who.textContent = '— ' + w.name;
+ toast.append(msg, who);
+ toast.classList.add('show');
+ clearTimeout(toastTimer);
+ toastTimer = setTimeout(() => toast.classList.remove('show'), 4800);
+}
+
+// Optional live sync when WISHES_ENDPOINT is configured
+if (WISHES_ENDPOINT) {
+ fetch(WISHES_ENDPOINT)
+  .then(r => r.ok ? r.json() : null)
+  .then(data => {
+   if (!data) return;
+   const arr = Array.isArray(data) ? data : Object.values(data);
+   remoteWishes = arr.filter(x => x && x.name && x.text).reverse().slice(0, 50);
+   renderWishes(false);
+  }).catch(() => {});
+}
+
+document.querySelectorAll('.w-chip').forEach(btn => {
+ btn.onclick = () => {
+  $('wishText').value = btn.textContent;
+  $('wishText').focus();
+ };
+});
+
+$('wishToggle').onclick = () => {
+ const wf = $('wishesFloat'), tb = $('wishToggle');
+ const hide = !wf.classList.contains('hidden');
+ wf.classList.toggle('hidden', hide);
+ tb.classList.toggle('off', hide);
+ tb.ariaLabel = hide ? 'शुभेच्छा पट्टी दाखवा' : 'शुभेच्छा पट्टी लपवा';
+};
+
+$('wishForm').onsubmit = e => {
+ e.preventDefault();
+ const name = $('wishName').value.trim();
+ const text = $('wishText').value.trim();
+ if (!name || !text) return;
+ const entry = { name, text, ts: Date.now() };
+ userWishes.unshift(entry);
+ saveWishes(userWishes);
+ renderWishes(true);
+ showWishToast(entry);
+
+ // Trigger gentle Akshata shower
+ if (!still && typeof W === 'number' && typeof H === 'number' && W > 0) {
+  for (let i = 0; i < 65; i++) P.push(mk(2, (W * .2) + Math.random() * (W * .6), H * .75));
+ }
+
+ // Save to optional backend endpoint if configured
+ if (WISHES_ENDPOINT) {
+  fetch(WISHES_ENDPOINT, {
+   method: 'POST',
+   headers: { 'Content-Type': 'application/json' },
+   body: JSON.stringify(entry)
+  }).catch(() => {});
+ }
+
+ const st = $('wishStatus');
+ st.textContent = '॥ शुभं भवतु ॥ आपले शुभाशीर्वाद जोडले गेले आहेत आणि खालील पडद्यावर तरंगत आहेत!';
+ st.classList.add('show');
+
+ if (C.whatsapp) {
+  const wa = $('wishWa');
+  wa.style.display = 'inline-block';
+  wa.href = 'https://wa.me/' + C.whatsapp + '?text=' + encodeURIComponent(
+   '॥ शुभं भवतु ॥ ' + C.groom + ' व ' + C.bride + ' यांना शुभाशीर्वाद:\n"' + text + '"\n— ' + name
+  );
+ }
+
+ $('wishText').value = '';
+ $('wishName').value = '';
+ // Ensure bottom floating strip is visible after submitting
+ $('wishesFloat').classList.remove('hidden');
+ $('wishToggle').classList.remove('off');
+};
+
+renderWishes(false);
 </script>
 </body>
 </html>
