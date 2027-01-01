@@ -366,6 +366,116 @@ section{padding:60px 26px;position:relative;overflow:hidden}
 .qr-card b{display:block;margin-top:10px;font:700 14px/1.35 'Noto Serif Devanagari',serif;color:var(--gold-hi)}
 .qr-card span{display:block;margin-top:2px;font:500 13px/1.3 'Noto Serif Devanagari',serif;color:var(--gold)}
 
+/* ===== ROYAL DATE-REVEAL SCRATCH CARD ===== */
+.scratch-sec{
+ padding:58px 22px;
+ background:radial-gradient(ellipse at 50% 0%,rgba(19,82,67,.55),rgba(27,2,7,.15) 68%,transparent);
+}
+.scratch-card{
+ position:relative;max-width:400px;margin:22px auto 0;
+ padding:18px 16px 20px;border-radius:24px;
+ background:linear-gradient(155deg,#0d3d31 0%,#1f0409 48%,#4f0916 100%);
+ border:2px solid var(--gold);
+ outline:1px solid rgba(231,186,95,.45);
+ outline-offset:6px;
+ box-shadow:0 24px 56px #000c,inset 0 0 42px rgba(231,186,95,.14);
+ transition:box-shadow .6s ease,transform .4s ease;
+}
+.scratch-card.revealed{
+ box-shadow:0 24px 60px #000c,0 0 38px rgba(231,186,95,.36),inset 0 0 46px rgba(255,242,198,.2);
+}
+.scratch-kicker{
+ display:inline-block;padding:4px 14px;border-radius:20px;
+ border:1px solid rgba(231,186,95,.55);background:rgba(12,48,39,.72);
+ font:600 13px/1.3 'Noto Serif Devanagari',serif;color:var(--gold-hi);
+ margin-bottom:12px;
+}
+.scratch-stage{
+ position:relative;width:100%;aspect-ratio:4/3;min-height:238px;
+ border-radius:16px;overflow:hidden;
+ border:2px solid var(--gold-lo);
+ background:radial-gradient(circle at 50% 30%,#fffbf2 0%,#f8e8c6 62%,#e8c884 100%);
+ box-shadow:inset 0 0 28px rgba(180,130,36,.28),0 10px 26px #0007;
+ user-select:none;-webkit-user-select:none;
+}
+.scratch-stage::before{
+ content:"";position:absolute;inset:8px;border-radius:11px;
+ border:1px dashed rgba(75,8,20,.38);pointer-events:none;z-index:1;
+}
+.scratch-inner{
+ position:relative;z-index:1;height:100%;padding:16px 18px;
+ display:flex;flex-direction:column;justify-content:center;align-items:center;
+ color:#4b0814;
+ transition:transform .7s cubic-bezier(.2,.8,.2,1);
+}
+.scratch-card.revealed .scratch-inner{transform:scale(1.03)}
+.scratch-top{
+ font:700 15px/1.25 'Noto Serif Devanagari',serif;color:#0e4638;
+ letter-spacing:.04em;margin-bottom:4px;
+}
+.scratch-day{
+ font:400 clamp(54px,16vw,68px)/1.02 'Rozha One','Noto Serif Devanagari',serif;
+ color:#5e0b1a;text-shadow:0 2px 0 rgba(255,255,255,.75);
+}
+.scratch-month{
+ font:700 22px/1.25 'Noto Serif Devanagari',serif;color:#4b0814;margin-top:2px;
+}
+.scratch-rule{
+ width:56%;height:1px;border:0;margin:8px auto;
+ background:linear-gradient(90deg,transparent,#9c6e27,transparent);
+}
+.scratch-time{
+ font:700 16px/1.3 'Noto Serif Devanagari',serif;color:#0e4638;
+}
+.scratch-tithi{
+ margin-top:6px;padding:3px 12px;border-radius:16px;
+ background:rgba(75,8,20,.09);border:1px solid rgba(75,8,20,.2);
+ font:600 12.5px/1.35 'Noto Serif Devanagari',serif;color:#4b0814;
+}
+.scratch-rec{
+ margin-top:5px;font:600 12.5px/1.3 'Noto Serif Devanagari',serif;color:#5c2b12;
+}
+#scratchCanvas{
+ position:absolute;inset:0;width:100%;height:100%;z-index:3;
+ cursor:grab;touch-action:none;
+ transition:opacity .85s ease;
+}
+#scratchCanvas:active{cursor:grabbing}
+.scratch-card.revealed #scratchCanvas{opacity:0;pointer-events:none}
+
+.scratch-meter{
+ display:flex;align-items:center;gap:10px;
+ margin:14px 4px 4px;
+}
+.scratch-bar{
+ flex:1;height:6px;border-radius:6px;overflow:hidden;
+ background:rgba(255,242,198,.16);border:1px solid rgba(231,186,95,.35);
+}
+.scratch-bar i{
+ display:block;height:100%;width:0;border-radius:6px;
+ background:linear-gradient(90deg,#169c78,#e7ba5f,#fff2c6);
+ transition:width .25s ease;
+}
+.scratch-pct{
+ min-width:74px;text-align:right;
+ font:600 13px/1 'Noto Serif Devanagari',serif;color:var(--gold-hi);
+}
+.scratch-msg{
+ min-height:22px;margin-top:8px;
+ font:500 14.5px/1.45 'Noto Serif Devanagari',serif;color:var(--gold-hi);
+}
+.scratch-actions{
+ display:flex;justify-content:center;gap:10px;margin-top:10px;flex-wrap:wrap;
+}
+.sc-btn{
+ padding:9px 18px;border-radius:24px;border:1px solid var(--gold);
+ background:linear-gradient(135deg,var(--gold),var(--gold-lo));
+ color:var(--deep);font:700 13.5px/1.2 'Noto Serif Devanagari',serif;
+ cursor:pointer;transition:transform .2s ease,opacity .2s ease;
+}
+.sc-btn:hover{transform:translateY(-1px)}
+.sc-btn.alt{background:rgba(12,48,39,.65);color:var(--gold-hi)}
+
 /* ===== COUNTDOWN ===== */
 .count{display:flex;justify-content:center;gap:10px;margin-top:20px}
 .count div{
@@ -630,6 +740,39 @@ footer{padding:26px 26px calc(156px + env(safe-area-inset-bottom,0px))}
      <p class="pname" id="bShort"></p>
      <p class="pdesc" id="bFam"></p>
     </div>
+   </div>
+  </div>
+ </section>
+
+ <!-- ROYAL DATE-REVEAL SCRATCH CARD -->
+ <section class="scratch-sec" id="scratchSection">
+  <div class="rv">
+   <h2>शुभ तारीख जाणून घ्या</h2>
+   <div class="orn">🪷</div>
+   <p>सोनेरी आवरणावर बोटाने घासून लग्नाचा शुभमुहूर्त पहा</p>
+  </div>
+  <div class="scratch-card rv" id="scratchCard">
+   <span class="scratch-kicker">॥ शुभविवाह मुहूर्त उघडा ॥</span>
+   <div class="scratch-stage" id="scratchStage">
+    <div class="scratch-inner">
+     <p class="scratch-top">॥ शुभविवाह मुहूर्त ॥</p>
+     <p class="scratch-day">२९</p>
+     <p class="scratch-month">जानेवारी २०२७</p>
+     <hr class="scratch-rule">
+     <p class="scratch-time">शुक्रवार · सकाळी १० वा. ३० मि.</p>
+     <p class="scratch-tithi">शके १९४८ पौष कृष्ण ८ अष्टमी · नागपूर</p>
+     <p class="scratch-rec">आशिर्वाद समारोह: ३० जानेवारी २०२७ · गोंदिया</p>
+    </div>
+    <canvas id="scratchCanvas" aria-label="शुभविवाह तारीख पाहण्यासाठी येथे घासा"></canvas>
+   </div>
+   <div class="scratch-meter">
+    <div class="scratch-bar"><i id="scratchFill"></i></div>
+    <span class="scratch-pct" id="scratchPct">०% उघडले</span>
+   </div>
+   <p class="scratch-msg" id="scratchMsg">बोटाने किंवा माऊसने सोनेरी पट्टी घासा ✨</p>
+   <div class="scratch-actions">
+    <button class="sc-btn" id="scratchRevealBtn" type="button">संपूर्ण उघडा ✨</button>
+    <button class="sc-btn alt" id="scratchResetBtn" type="button">पुन्हा घासा ↻</button>
    </div>
   </div>
  </section>
@@ -1293,6 +1436,208 @@ $('wishForm').onsubmit = e => {
 };
 
 renderWishes(false);
+
+// ===== ROYAL DATE-REVEAL SCRATCH CARD =====
+(function initScratchCard() {
+ const card = $('scratchCard');
+ const stage = $('scratchStage');
+ const cvS = $('scratchCanvas');
+ const fillBar = $('scratchFill');
+ const pctTxt = $('scratchPct');
+ const msgTxt = $('scratchMsg');
+ const revealBtn = $('scratchRevealBtn');
+ const resetBtn = $('scratchResetBtn');
+ if (!card || !stage || !cvS) return;
+
+ const ctx = cvS.getContext('2d', { willReadFrequently: true });
+ let sW = 0, sH = 0, scratching = false, revealed = false, lastPt = null, scratchSteps = 0;
+
+ function paintFoil() {
+  const rect = stage.getBoundingClientRect();
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  sW = Math.max(240, Math.round(rect.width * dpr));
+  sH = Math.max(180, Math.round(rect.height * dpr));
+  cvS.width = sW;
+  cvS.height = sH;
+  ctx.globalCompositeOperation = 'source-over';
+
+  // Rich brushed antique gold foil gradient
+  const grad = ctx.createLinearGradient(0, 0, sW, sH);
+  grad.addColorStop(0, '#8d5e15');
+  grad.addColorStop(0.22, '#d8a944');
+  grad.addColorStop(0.46, '#fff0ba');
+  grad.addColorStop(0.64, '#d39f38');
+  grad.addColorStop(0.84, '#9c6b1c');
+  grad.addColorStop(1, '#c8922f');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, sW, sH);
+
+  // Subtle satin diagonal shimmer bands
+  ctx.save();
+  ctx.fillStyle = 'rgba(255,255,255,0.12)';
+  for (let i = -sH; i < sW + sH; i += 28 * dpr) {
+   ctx.beginPath();
+   ctx.moveTo(i, 0);
+   ctx.lineTo(i + 10 * dpr, 0);
+   ctx.lineTo(i - sH * 0.45 + 10 * dpr, sH);
+   ctx.lineTo(i - sH * 0.45, sH);
+   ctx.closePath();
+   ctx.fill();
+  }
+  ctx.restore();
+
+  // Embossed double Paithani inner border
+  const pad = 10 * dpr;
+  ctx.strokeStyle = 'rgba(75,8,20,0.42)';
+  ctx.lineWidth = 2 * dpr;
+  ctx.strokeRect(pad, pad, sW - pad * 2, sH - pad * 2);
+  ctx.strokeStyle = 'rgba(255,248,214,0.65)';
+  ctx.lineWidth = 1 * dpr;
+  ctx.strokeRect(pad + 5 * dpr, pad + 5 * dpr, sW - (pad + 5 * dpr) * 2, sH - (pad + 5 * dpr) * 2);
+
+  // Fine gold sparkle flecks
+  for (let i = 0; i < 140; i++) {
+   const x = Math.random() * sW, y = Math.random() * sH, r = (0.6 + Math.random() * 1.4) * dpr;
+   ctx.fillStyle = i % 3 === 0 ? 'rgba(255,255,240,0.6)' : 'rgba(110,66,12,0.22)';
+   ctx.beginPath();
+   ctx.arc(x, y, r, 0, Math.PI * 2);
+   ctx.fill();
+  }
+
+  // Ornamental lotus-diamond emblem
+  const cx = sW / 2, cy = sH * 0.34, er = 22 * dpr;
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.fillStyle = 'rgba(75,8,20,0.16)';
+  ctx.beginPath();
+  ctx.arc(0, 0, er, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(75,8,20,0.55)';
+  ctx.lineWidth = 1.5 * dpr;
+  ctx.stroke();
+  ctx.fillStyle = '#4b0814';
+  ctx.font = `700 ${Math.round(20 * dpr)}px "Noto Serif Devanagari", serif`;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('✦', 0, 1 * dpr);
+  ctx.restore();
+
+  // Marathi invitation prompt printed directly on foil
+  ctx.fillStyle = '#3b0610';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.font = `700 ${Math.round(22 * dpr)}px "Rozha One", "Noto Serif Devanagari", serif`;
+  ctx.fillText('येथे बोटाने घासा', sW / 2, sH * 0.6);
+  ctx.fillStyle = '#0e4638';
+  ctx.font = `700 ${Math.round(14 * dpr)}px "Noto Serif Devanagari", serif`;
+  ctx.fillText('शुभविवाह तारीख पाहण्यासाठी ✨', sW / 2, sH * 0.77);
+
+  ctx.globalCompositeOperation = 'destination-out';
+  revealed = false;
+  scratchSteps = 0;
+  card.classList.remove('revealed');
+  fillBar.style.width = '0%';
+  pctTxt.textContent = '०% उघडले';
+  msgTxt.textContent = 'बोटाने किंवा माऊसने सोनेरी पट्टी घासा ✨';
+ }
+
+ function completeReveal() {
+  if (revealed) return;
+  revealed = true;
+  card.classList.add('revealed');
+  fillBar.style.width = '100%';
+  pctTxt.textContent = '१००% उघडले';
+  msgTxt.textContent = '॥ शुभं भवतु ॥ शुभविवाह तारीख उघड झाली — २९ जानेवारी २०२७!';
+  // Celebratory Akshata & gold petal burst
+  if (!still && typeof W === 'number' && typeof H === 'number' && W > 0) {
+   for (let i = 0; i < 65; i++) P.push(mk(2, (W * 0.2) + Math.random() * (W * 0.6), H * 0.55));
+  }
+ }
+
+ function getPos(e) {
+  const r = cvS.getBoundingClientRect();
+  return {
+   x: (e.clientX - r.left) * (sW / r.width),
+   y: (e.clientY - r.top) * (sH / r.height)
+  };
+ }
+
+ function scratchAt(pt) {
+  if (revealed) return;
+  const r = Math.max(22, sW * 0.068);
+  ctx.globalCompositeOperation = 'destination-out';
+  const brush = ctx.createRadialGradient(pt.x, pt.y, r * 0.25, pt.x, pt.y, r);
+  brush.addColorStop(0, 'rgba(0,0,0,1)');
+  brush.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = brush;
+  ctx.beginPath();
+  ctx.arc(pt.x, pt.y, r, 0, Math.PI * 2);
+  ctx.fill();
+
+  if (lastPt) {
+   ctx.lineWidth = r * 1.45;
+   ctx.lineCap = 'round';
+   ctx.strokeStyle = 'rgba(0,0,0,0.95)';
+   ctx.beginPath();
+   ctx.moveTo(lastPt.x, lastPt.y);
+   ctx.lineTo(pt.x, pt.y);
+   ctx.stroke();
+  }
+  lastPt = pt;
+
+  scratchSteps++;
+  if (scratchSteps % 4 === 0) checkProgress();
+ }
+
+ function checkProgress() {
+  if (revealed || sW === 0 || sH === 0) return;
+  const data = ctx.getImageData(0, 0, sW, sH).data;
+  let cleared = 0, total = 0;
+  // Sample every 8th pixel for smooth performance on mobile
+  for (let i = 3; i < data.length; i += 32) {
+   total++;
+   if (data[i] < 120) cleared++;
+  }
+  const pct = Math.min(100, Math.round((cleared / total) * 100));
+  fillBar.style.width = Math.min(100, Math.round(pct * 2.2)) + '%';
+  pctTxt.textContent = toMarathiDigits(pct) + '% उघडले';
+  if (pct >= 42) completeReveal();
+ }
+
+ cvS.addEventListener('pointerdown', e => {
+  if (revealed) return;
+  scratching = true;
+  cvS.setPointerCapture && cvS.setPointerCapture(e.pointerId);
+  lastPt = null;
+  scratchAt(getPos(e));
+ });
+ cvS.addEventListener('pointermove', e => {
+  if (!scratching || revealed) return;
+  scratchAt(getPos(e));
+ });
+ function endScratch() {
+  if (!scratching) return;
+  scratching = false;
+  lastPt = null;
+  checkProgress();
+ }
+ cvS.addEventListener('pointerup', endScratch);
+ cvS.addEventListener('pointercancel', endScratch);
+
+ revealBtn.onclick = completeReveal;
+ resetBtn.onclick = paintFoil;
+
+ // Initial draw + repaint cleanly once Devanagari web fonts finish loading
+ paintFoil();
+ if (document.fonts && document.fonts.ready) {
+  document.fonts.ready.then(() => { if (!revealed && scratchSteps === 0) paintFoil(); });
+ }
+ let resizeTimer = null;
+ window.addEventListener('resize', () => {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(() => { if (!revealed && scratchSteps === 0) paintFoil(); }, 180);
+ });
+})();
 </script>
 </body>
 </html>
