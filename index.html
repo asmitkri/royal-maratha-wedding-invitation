@@ -152,9 +152,12 @@ h2,.names{
 
 /* ===== HERO ===== */
 .hero{
- position:relative;height:100svh;min-height:620px;max-height:920px;
+ position:relative;height:100svh;min-height:660px;max-height:920px;
  display:flex;flex-direction:column;justify-content:flex-end;align-items:center;
- padding:0 24px calc(126px + env(safe-area-inset-bottom,0px));overflow:hidden;
+ padding:0 24px calc(174px + env(safe-area-inset-bottom,0px));overflow:hidden;
+}
+@media(min-width:640px){
+ .hero{padding:0 24px calc(132px + env(safe-area-inset-bottom,0px))}
 }
 .hero-bg{
  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;
@@ -508,17 +511,17 @@ section{padding:60px 26px;position:relative;overflow:hidden}
 /* ===== VENUE & FOOTER ===== */
 .venue .photo-wrap{margin-bottom:28px}
 .vn{font-family:'Rozha One','Noto Serif Devanagari',serif;font-size:32px;color:var(--ivory);line-height:1.25;margin-bottom:8px}
-footer{padding:26px 26px calc(156px + env(safe-area-inset-bottom,0px))}
+footer{padding:26px 26px calc(195px + env(safe-area-inset-bottom,0px))}
 
 #music{
- position:fixed;right:10px;bottom:calc(62px + env(safe-area-inset-bottom,0px));
+ position:fixed;right:12px;top:calc(52px + env(safe-area-inset-top,0px));
  z-index:15;width:40px;height:40px;border-radius:50%;
  border:1px solid #e7ba5fb3;background:#1b0207cc;color:var(--gold);
  font-size:15px;display:none;cursor:pointer;box-shadow:0 6px 20px #000a;
  backdrop-filter:blur(4px);
 }
 #wishToggle{
- position:fixed;left:10px;bottom:calc(62px + env(safe-area-inset-bottom,0px));
+ position:fixed;left:12px;top:calc(52px + env(safe-area-inset-top,0px));
  z-index:15;width:40px;height:40px;border-radius:50%;
  border:1px solid #e7ba5f99;background:#1b0207cc;color:var(--gold);
  font-size:16px;display:none;cursor:pointer;box-shadow:0 6px 20px #000a;
@@ -566,74 +569,95 @@ footer{padding:26px 26px calc(156px + env(safe-area-inset-bottom,0px))}
 }
 .wish-status.show{opacity:1}
 .wish-list-wrap{
- margin-top:18px;padding-top:14px;border-top:1px solid #e7ba5f3d;text-align:left;
+ margin-top:18px;padding-top:14px;border-top:1px solid #e7ba5f3d;text-align:center;
 }
 .wish-list-head{
  display:flex;justify-content:space-between;align-items:center;
- font:600 14px/1.3 'Noto Serif Devanagari',serif;color:var(--gold);margin-bottom:10px;
+ font:600 14px/1.3 'Noto Serif Devanagari',serif;color:var(--gold);margin-bottom:12px;
 }
-.wish-list{
- max-height:210px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;
- padding-right:4px;
+/* Scattered floating blessing sky inside the wishes section */
+.wish-sky{
+ display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;
+ gap:14px 10px;padding:12px 2px 18px;
 }
-.wish-list::-webkit-scrollbar{width:5px}
-.wish-list::-webkit-scrollbar-thumb{background:#e7ba5f66;border-radius:4px}
 .wish-item{
- padding:10px 12px;border-radius:12px;
- border:1px solid #e7ba5f33;background:#1b020799;
+ position:relative;flex:0 1 calc(50% - 6px);min-width:128px;
+ padding:10px 11px;border-radius:16px;text-align:left;
+ border:1px solid rgba(231,186,95,.52);
+ background:linear-gradient(145deg,rgba(82,11,25,.92),rgba(26,3,8,.94));
+ box-shadow:0 8px 22px #0009,inset 0 0 14px rgba(231,186,95,.12);
+ transform:translateY(var(--oy,0px)) rotate(var(--rot,0deg));
+ animation:wishBob var(--dur,5.6s) ease-in-out var(--del,0s) infinite alternate;
 }
-.wish-item p{font-size:15px;line-height:1.45;color:var(--ivory)}
-.wish-item small{display:block;margin-top:4px;font:600 13px/1.2 'Noto Serif Devanagari',serif;color:var(--gold)}
+.wish-item.fresh{
+ border-color:var(--gold-hi);
+ box-shadow:0 0 22px rgba(231,186,95,.5),0 8px 22px #000a;
+}
+.wish-item p{font-size:13.5px;line-height:1.4;color:var(--ivory)}
+.wish-item small{display:block;margin-top:5px;font:700 12px/1.2 'Noto Serif Devanagari',serif;color:var(--gold-hi)}
 
-/* ===== FLOATING WISHES AT BOTTOM OF SCREEN ===== */
+/* ===== SCATTERED FLOATING WISHES AT BOTTOM OF SCREEN ===== */
 #wishesFloat{
  position:fixed;left:0;right:0;bottom:0;z-index:13;
- padding:10px 0 calc(10px + env(safe-area-inset-bottom,0px));
- background:linear-gradient(to top,rgba(20,2,6,.94) 55%,rgba(20,2,6,.55) 85%,transparent);
+ padding:16px 8px calc(10px + env(safe-area-inset-bottom,0px));
+ background:linear-gradient(to top,rgba(18,2,6,.86) 38%,rgba(18,2,6,.36) 76%,transparent);
  pointer-events:none;
- opacity:0;transform:translateY(24px);
+ opacity:0;transform:translateY(26px);
  transition:opacity .7s ease,transform .7s ease;
 }
 #wishesFloat.show{opacity:1;transform:none}
-#wishesFloat.hidden{opacity:0;transform:translateY(100%);pointer-events:none}
-.wish-track-clip{
- width:100%;overflow:hidden;
- mask-image:linear-gradient(90deg,transparent 0,#000 5%,#000 95%,transparent 100%);
- -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 5%,#000 95%,transparent 100%);
+#wishesFloat.hidden{opacity:0;transform:translateY(110%);pointer-events:none}
+.wish-cloud{
+ max-width:1200px;margin:0 auto;
+ display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;
+ gap:7px 9px;
 }
-.wish-track{
- display:flex;align-items:center;gap:14px;width:max-content;
- will-change:transform;
- animation:wishFloat 34s linear infinite;
+.w-bubble{
  pointer-events:auto;
+ max-width:min(46vw,210px);
+ padding:5px 11px;border-radius:18px;
+ border:1px solid rgba(231,186,95,.7);
+ background:linear-gradient(135deg,rgba(78,9,22,.92),rgba(27,3,8,.92));
+ box-shadow:0 6px 18px #000b,inset 0 0 10px rgba(231,186,95,.14);
+ font-size:11.5px;line-height:1.28;color:var(--ivory);text-align:left;
+ backdrop-filter:blur(3px);
+ transform:translateY(var(--oy,0px)) rotate(var(--rot,0deg));
+ animation:wishBob var(--dur,5.4s) ease-in-out var(--del,0s) infinite alternate;
+ transition:border-color .25s ease,box-shadow .25s ease,transform .25s ease;
 }
-#wishesFloat:hover .wish-track,#wishesFloat:focus-within .wish-track{animation-play-state:paused}
-@keyframes wishFloat{
- from{transform:translateX(0)}
- to{transform:translateX(-50%)}
+.w-bubble:hover,.w-bubble:focus-within{
+ animation-play-state:paused;
+ border-color:var(--gold-hi);
+ box-shadow:0 10px 26px #000d,0 0 16px rgba(231,186,95,.45);
+ z-index:2;
 }
-.w-pill{
- display:inline-flex;align-items:center;gap:8px;white-space:nowrap;
- padding:7px 16px;border-radius:30px;
- border:1px solid #e7ba5f88;
- background:linear-gradient(135deg,rgba(75,8,20,.92),rgba(32,4,9,.94));
- box-shadow:0 4px 16px #000a,inset 0 0 12px rgba(231,186,95,.14);
- font-size:14px;line-height:1.25;color:var(--ivory);
+.w-bubble .w-txt{display:block}
+.w-bubble .w-name{display:block;margin-top:2px;color:var(--gold-hi);font:700 11px/1.2 'Noto Serif Devanagari',serif}
+.w-bubble.fresh{border-color:var(--gold-hi);box-shadow:0 0 20px rgba(231,186,95,.55)}
+
+@media(min-width:640px){
+ .wish-cloud{justify-content:space-around;gap:12px 18px;padding:0 16px}
+ .w-bubble{max-width:255px;padding:8px 14px;font-size:13.5px}
+ .w-bubble .w-name{font-size:12px}
 }
-.w-pill .w-ico{font-size:14px}
-.w-pill .w-name{color:var(--gold-hi);font:700 13px/1.2 'Noto Serif Devanagari',serif}
-.w-pill.fresh{border-color:var(--gold-hi);box-shadow:0 0 18px rgba(231,186,95,.55)}
+@keyframes wishBob{
+ from{transform:translateY(var(--oy,0px)) rotate(var(--rot,0deg))}
+ to{transform:translateY(calc(var(--oy,0px) - 8px)) rotate(var(--rot2,1deg))}
+}
 
 #wishToast{
- position:fixed;left:50%;bottom:calc(112px + env(safe-area-inset-bottom,0px));
+ position:fixed;left:50%;bottom:calc(168px + env(safe-area-inset-bottom,0px));
  transform:translate(-50%,20px);z-index:16;
  max-width:min(90vw,420px);padding:10px 18px;border-radius:16px;
  border:1px solid var(--gold-hi);
  background:linear-gradient(135deg,rgba(92,12,28,.96),rgba(27,2,7,.96));
  box-shadow:0 10px 30px #000c,0 0 22px rgba(231,186,95,.35);
- color:var(--ivory);font-size:15px;line-height:1.4;text-align:center;
+ color:var(--ivory);font-size:14.5px;line-height:1.4;text-align:center;
  opacity:0;pointer-events:none;
  transition:opacity .45s ease,transform .45s ease;
+}
+@media(min-width:640px){
+ #wishToast{bottom:calc(130px + env(safe-area-inset-bottom,0px))}
 }
 #wishToast.show{opacity:1;transform:translate(-50%,0)}
 #wishToast b{display:block;color:var(--gold-hi);font:700 13px/1.3 'Noto Serif Devanagari',serif;margin-top:3px}
@@ -647,10 +671,9 @@ footer{padding:26px 26px calc(156px + env(safe-area-inset-bottom,0px))}
 
 @media(prefers-reduced-motion:reduce){
  .rv{opacity:1;transform:none;transition:none}
- h2,.names,.hero-bg,.cardsec::after,.btn::after,.count b,.initials::after,.scroll,.diya-glow,.mandala-spin,.wish-track{animation:none}
+ h2,.names,.hero-bg,.cardsec::after,.btn::after,.count b,.initials::after,.scroll,.diya-glow,.mandala-spin,.w-bubble,.wish-item{animation:none}
  .hero .names.rv{filter:none;letter-spacing:0}
  .photo img,.photo.rv,.dph img{transform:none;transition:none}
- .wish-track-clip{overflow-x:auto}
 }
 </style>
 </head>
@@ -864,7 +887,7 @@ footer{padding:26px 26px calc(156px + env(safe-area-inset-bottom,0px))}
      <span>आलेले शुभाशीर्वाद</span>
      <span id="wishCount"></span>
     </div>
-    <div class="wish-list" id="wishList"></div>
+    <div class="wish-sky" id="wishList"></div>
    </div>
   </div>
  </section>
@@ -921,9 +944,7 @@ footer{padding:26px 26px calc(156px + env(safe-area-inset-bottom,0px))}
 <button id="wishToggle" type="button" aria-label="शुभेच्छा पट्टी लपवा" title="शुभेच्छा पट्टी दाखवा/लपवा">🪷</button>
 <div id="wishToast" role="status" aria-live="polite"></div>
 <div id="wishesFloat" aria-label="आलेले शुभाशीर्वाद">
- <div class="wish-track-clip">
-  <div class="wish-track" id="wishTrack"></div>
- </div>
+ <div class="wish-cloud" id="wishCloud"></div>
 </div>
 <audio id="bgm" loop preload="auto" src="assets/music.mp3"></audio>
 
@@ -1333,54 +1354,63 @@ function allWishes() {
  return combined;
 }
 
-function makePill(w, isFresh) {
+function applyScatter(el, i) {
+ const offsets = [-6, 4, -10, 6, -3, 8, -8, 2];
+ const rots = [-2.2, 1.8, -1.2, 2.4, -2.0, 1.4, -1.6, 2.0];
+ const oy = offsets[i % offsets.length];
+ const rot = rots[i % rots.length];
+ const rot2 = rot > 0 ? rot - 1.2 : rot + 1.2;
+ const dur = (4.6 + (i % 5) * 0.65).toFixed(2) + 's';
+ const del = (-(i % 4) * 0.9).toFixed(2) + 's';
+ el.style.setProperty('--oy', oy + 'px');
+ el.style.setProperty('--rot', rot + 'deg');
+ el.style.setProperty('--rot2', rot2 + 'deg');
+ el.style.setProperty('--dur', dur);
+ el.style.setProperty('--del', del);
+}
+
+function makeBubble(w, i, isFresh) {
  const p = document.createElement('div');
- p.className = 'w-pill' + (isFresh ? ' fresh' : '');
- const ico = document.createElement('span');
- ico.className = 'w-ico';
- ico.textContent = '🪷';
+ p.className = 'w-bubble' + (isFresh ? ' fresh' : '');
  const txt = document.createElement('span');
- txt.textContent = w.text;
+ txt.className = 'w-txt';
+ txt.textContent = '🪷 ' + w.text;
  const sep = document.createElement('span');
  sep.className = 'w-name';
  sep.textContent = '— ' + w.name;
- p.append(ico, txt, sep);
+ p.append(txt, sep);
+ applyScatter(p, i);
  return p;
 }
 
 function renderWishes(highlightFirst) {
  const items = allWishes();
- // Bottom floating marquee (duplicate items for seamless infinite loop)
- const track = $('wishTrack');
- track.textContent = '';
- const minCount = Math.max(items.length, 4);
- const loopList = [];
- while (loopList.length < minCount) loopList.push(...items);
- const totalLen = loopList.reduce((acc, w) => acc + w.text.length + w.name.length, 0);
- if (highlightFirst) {
-  track.style.animation = 'none';
-  void track.offsetWidth;
-  track.style.animation = '';
- }
- track.style.animationDuration = Math.max(22, Math.min(70, totalLen * 0.16)) + 's';
- loopList.forEach((w, i) => track.append(makePill(w, highlightFirst && i === 0)));
- loopList.forEach((w, i) => track.append(makePill(w, false)));
+ // Scattered floating bubbles at bottom of screen (up to 4 on mobile, 6 on desktop)
+ const cloud = $('wishCloud');
+ cloud.textContent = '';
+ const maxFloat = window.innerWidth >= 640 ? 6 : 3;
+ items.slice(0, maxFloat).forEach((w, i) => {
+  cloud.append(makeBubble(w, i, highlightFirst && i === 0));
+ });
 
- // In-card scrollable blessings list
+ // All wishes scattered organically inside the blessings sky section
  const list = $('wishList');
  list.textContent = '';
- items.forEach(w => {
+ items.forEach((w, i) => {
   const card = document.createElement('div');
-  card.className = 'wish-item';
+  card.className = 'wish-item' + (highlightFirst && i === 0 ? ' fresh' : '');
   const p = document.createElement('p');
-  p.textContent = w.text;
+  p.textContent = '🪷 ' + w.text;
   const sm = document.createElement('small');
   sm.textContent = '— ' + w.name;
   card.append(p, sm);
+  applyScatter(card, i + 1);
   list.append(card);
  });
  $('wishCount').textContent = toMarathiDigits(items.length) + ' शुभाशीर्वाद';
 }
+
+window.addEventListener('resize', () => renderWishes(false));
 
 function showWishToast(w) {
  const toast = $('wishToast');
